@@ -51,7 +51,7 @@ export default function ChatPage() {
   return (
     <div className="max-w-2xl mx-auto flex flex-col gap-4">
       <h1 className="text-2xl font-bold">AI-агент</h1>
-      <p className="text-slate-400 text-sm">
+      <p className="text-slate-500 text-sm">
         Задавайте вопросы о своих финансах обычным языком — агент видит только
         ваши транзакции.
       </p>
@@ -64,7 +64,7 @@ export default function ChatPage() {
               <button
                 key={s}
                 onClick={() => ask(s)}
-                className="block w-full text-left text-sm bg-white/5 hover:bg-white/10 rounded-xl px-4 py-2.5 transition"
+                className="block w-full text-left text-sm bg-white border border-slate-200 hover:border-blue-300 text-slate-700 rounded-xl px-4 py-2.5 transition"
               >
                 {s}
               </button>
@@ -76,15 +76,15 @@ export default function ChatPage() {
             key={i}
             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
               m.role === "user"
-                ? "ml-auto bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950"
-                : "bg-white/5 border border-white/10"
+                ? "ml-auto bg-gradient-to-r from-sky-500 to-blue-600 text-white"
+                : "bg-white border border-slate-200 text-slate-700"
             }`}
           >
             {m.text}
           </div>
         ))}
         {busy && (
-          <div className="bg-white/5 rounded-2xl px-4 py-2.5 text-sm w-fit text-slate-400">
+          <div className="bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-sm w-fit text-slate-400">
             Думаю...
           </div>
         )}
@@ -102,12 +102,12 @@ export default function ChatPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ваш вопрос о расходах..."
-          className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:ring-2 ring-emerald-500"
+          className="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-blue-400 focus:ring-2 ring-blue-100"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-6 rounded-xl transition"
+          className="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-50 text-white font-semibold px-6 rounded-xl transition"
         >
           →
         </button>

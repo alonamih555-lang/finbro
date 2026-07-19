@@ -13,21 +13,22 @@ import {
 } from "recharts";
 
 const COLORS = [
-  "#34d399",
-  "#22d3ee",
-  "#a78bfa",
-  "#fbbf24",
-  "#f472b6",
-  "#f87171",
-  "#2dd4bf",
-  "#94a3b8",
+  "#2563eb",
+  "#0ea5e9",
+  "#8b5cf6",
+  "#f59e0b",
+  "#ec4899",
+  "#ef4444",
+  "#14b8a6",
+  "#64748b",
 ];
 
 const tooltipStyle = {
-  background: "rgba(10, 10, 30, 0.95)",
-  border: "1px solid rgba(148, 163, 255, 0.25)",
+  background: "rgba(255, 255, 255, 0.97)",
+  border: "1px solid #cbd5e1",
   borderRadius: 12,
-  color: "#fff",
+  color: "#0f172a",
+  boxShadow: "0 10px 30px -10px rgba(37, 99, 235, 0.25)",
 };
 
 export default function DashboardCharts({
@@ -43,24 +44,27 @@ export default function DashboardCharts({
         className="glass p-5 animate-rise"
         style={{ animationDelay: "0.15s" }}
       >
-        <h2 className="font-display font-semibold mb-4">
+        <h2 className="font-display font-semibold mb-4 text-slate-800">
           Расходы по месяцам, zł
         </h2>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={months}>
               <defs>
-                <linearGradient id="barGlow" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#34d399" stopOpacity={1} />
-                  <stop offset="100%" stopColor="#0d9488" stopOpacity={0.5} />
+                <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#2563eb" stopOpacity={0.85} />
                 </linearGradient>
               </defs>
-              <XAxis dataKey="month" stroke="#64748b" fontSize={12} />
-              <YAxis stroke="#64748b" fontSize={12} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(148,163,255,0.06)" }} />
+              <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} />
+              <YAxis stroke="#94a3b8" fontSize={12} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                cursor={{ fill: "rgba(37, 99, 235, 0.06)" }}
+              />
               <Bar
                 dataKey="value"
-                fill="url(#barGlow)"
+                fill="url(#barBlue)"
                 radius={[8, 8, 0, 0]}
                 maxBarSize={56}
               />
@@ -73,7 +77,9 @@ export default function DashboardCharts({
         className="glass p-5 animate-rise"
         style={{ animationDelay: "0.22s" }}
       >
-        <h2 className="font-display font-semibold mb-4">Категории расходов</h2>
+        <h2 className="font-display font-semibold mb-4 text-slate-800">
+          Категории расходов
+        </h2>
         <div className="h-64 flex items-center">
           <ResponsiveContainer width="50%" height="100%">
             <PieChart>
@@ -98,12 +104,9 @@ export default function DashboardCharts({
               <li key={c.name} className="flex items-center gap-2">
                 <span
                   className="w-2.5 h-2.5 rounded-full shrink-0"
-                  style={{
-                    background: COLORS[i % COLORS.length],
-                    boxShadow: `0 0 8px ${COLORS[i % COLORS.length]}66`,
-                  }}
+                  style={{ background: COLORS[i % COLORS.length] }}
                 />
-                <span className="text-slate-300 truncate">{c.name}</span>
+                <span className="text-slate-600 truncate">{c.name}</span>
                 <span className="ml-auto text-slate-400">
                   {c.value.toFixed(0)} zł
                 </span>

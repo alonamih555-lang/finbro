@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -25,11 +25,11 @@ export default function BuyButton() {
       <button
         onClick={handleBuy}
         disabled={busy}
-        className="bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-6 py-3 rounded-xl transition"
+        className="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-50 text-white font-semibold px-6 py-3 rounded-xl transition"
       >
         {busy ? "Открываю оплату..." : "Купить премиум"}
       </button>
-      {error && <p className="text-sm text-rose-400 mt-2">{error}</p>}
+      {error && <p className="text-sm text-rose-500 mt-2">{error}</p>}
     </div>
   );
 }

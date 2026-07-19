@@ -31,17 +31,17 @@ export default async function DashboardPage() {
   if (transactions.length === 0) {
     return (
       <div className="text-center py-24 animate-rise">
-        <div className="text-5xl mb-6">🌘</div>
-        <h1 className="font-display text-2xl font-bold mb-3">
-          Здесь пока темно
+        <div className="text-5xl mb-6">📊</div>
+        <h1 className="font-display text-2xl font-bold mb-3 text-slate-900">
+          Данных пока нет
         </h1>
-        <p className="text-slate-400 mb-8 max-w-md mx-auto">
-          Загрузите CSV-выписку из iPKO или создайте демо-данные — и небо
-          вашего кошелька озарится графиками.
+        <p className="text-slate-500 mb-8 max-w-md mx-auto">
+          Загрузите CSV-выписку из iPKO или создайте демо-данные — и дашборд
+          оживёт: графики, категории и аналитика ваших расходов.
         </p>
         <Link
           href="/dashboard/import"
-          className="inline-block bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-semibold px-8 py-3 rounded-xl transition shadow-[0_0_30px_-10px_rgba(52,211,153,0.7)]"
+          className="inline-block bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold px-8 py-3 rounded-xl transition shadow-[0_10px_30px_-10px_rgba(37,99,235,0.6)]"
         >
           Перейти к импорту
         </Link>
@@ -89,7 +89,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold animate-rise">
+      <h1 className="font-display text-2xl font-bold animate-rise text-slate-900">
         Обзор финансов
       </h1>
 
@@ -137,8 +137,8 @@ export default async function DashboardPage() {
             style={{ animationDelay: `${0.08 * i}s` }}
           >
             <div className="text-2xl mb-2">{icon}</div>
-            <div className="text-sm text-slate-400">{title}</div>
-            <div className="font-display text-lg font-semibold mt-1 text-emerald-200">
+            <div className="text-sm text-slate-500">{title}</div>
+            <div className="font-display text-lg font-semibold mt-1 text-blue-700">
               {node}
             </div>
           </div>
@@ -147,19 +147,26 @@ export default async function DashboardPage() {
 
       <DashboardCharts months={months} categories={categories.slice(0, 8)} />
 
-      <section className="glass p-5 animate-rise" style={{ animationDelay: "0.3s" }}>
-        <h2 className="font-display font-semibold mb-4">Последние операции</h2>
-        <div className="divide-y divide-white/5">
+      <section
+        className="glass p-5 animate-rise"
+        style={{ animationDelay: "0.3s" }}
+      >
+        <h2 className="font-display font-semibold mb-4 text-slate-800">
+          Последние операции
+        </h2>
+        <div className="divide-y divide-slate-100">
           {transactions.slice(0, 10).map((t) => (
             <div key={t.id} className="flex items-center gap-4 py-3 text-sm">
-              <span className="text-slate-500 w-24 shrink-0">{t.date}</span>
-              <span className="flex-1 truncate">{t.description}</span>
-              <span className="text-slate-500 hidden sm:inline text-xs px-2 py-1 rounded-full bg-white/5">
+              <span className="text-slate-400 w-24 shrink-0">{t.date}</span>
+              <span className="flex-1 truncate text-slate-700">
+                {t.description}
+              </span>
+              <span className="text-slate-500 hidden sm:inline text-xs px-2 py-1 rounded-full bg-blue-50">
                 {t.category}
               </span>
               <span
                 className={`font-semibold ${
-                  t.amount < 0 ? "text-rose-300" : "text-emerald-300"
+                  t.amount < 0 ? "text-rose-500" : "text-emerald-600"
                 }`}
               >
                 {fmt(t.amount)}

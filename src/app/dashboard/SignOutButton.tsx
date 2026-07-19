@@ -16,7 +16,7 @@ export default function SignOutButton() {
   return (
     <button
       onClick={handleSignOut}
-      className="border border-slate-700 hover:bg-slate-800 px-3 py-1.5 rounded-lg transition"
+      className="border border-slate-200 hover:bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg transition"
     >
       Выйти
     </button>

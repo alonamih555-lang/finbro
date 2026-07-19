@@ -17,18 +17,18 @@ export default async function DashboardLayout({
   if (!user) redirect("/login");
 
   return (
-    <div className="min-h-screen text-white relative">
-      <SkyBackground moon={false} />
+    <div className="min-h-screen relative">
+      <SkyBackground decor={false} />
 
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#060613]/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-6">
           <Link
             href="/dashboard"
-            className="font-display font-bold text-emerald-300 glow-text"
+            className="font-display font-bold text-blue-700"
           >
-            FinBro <span className="text-slate-500 font-normal">PL</span>
+            FinBro <span className="text-slate-400 font-normal">PL</span>
           </Link>
-          <nav className="flex gap-1 text-sm text-slate-300">
+          <nav className="flex gap-1 text-sm text-slate-600">
             {[
               ["/dashboard", "Обзор"],
               ["/dashboard/import", "Импорт"],
@@ -38,13 +38,13 @@ export default async function DashboardLayout({
               <Link
                 key={href}
                 href={href}
-                className="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition"
+                className="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition"
               >
                 {label}
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-3 text-sm text-slate-400">
+          <div className="ml-auto flex items-center gap-3 text-sm text-slate-500">
             <span className="hidden sm:inline">{user.email}</span>
             <SignOutButton />
           </div>

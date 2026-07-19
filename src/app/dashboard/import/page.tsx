@@ -173,7 +173,7 @@ export default function ImportPage() {
             accept=".csv,text/csv"
             disabled={busy}
             onChange={handleFile}
-            className="block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:font-semibold file:bg-emerald-500 file:text-slate-950 hover:file:bg-emerald-400 file:transition file:cursor-pointer"
+            className="block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 file:transition file:cursor-pointer"
           />
         </label>
         <p className="text-xs text-slate-500">
@@ -192,7 +192,7 @@ export default function ImportPage() {
         <button
           onClick={handleDemo}
           disabled={busy}
-          className="bg-white/10 hover:bg-white/15 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
+          className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
         >
           Создать демо-данные
         </button>
@@ -203,13 +203,13 @@ export default function ImportPage() {
         <button
           onClick={handleClear}
           disabled={busy}
-          className="border border-rose-500/50 text-rose-400 hover:bg-rose-500/10 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
+          className="border border-rose-300 text-rose-500 hover:bg-rose-50 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
         >
           Удалить все мои транзакции
         </button>
       </section>
 
-      {status && <p className="text-sm text-amber-300">{status}</p>}
+      {status && <p className="text-sm text-amber-600">{status}</p>}
     </div>
   );
 }

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #060613;
-  --foreground: #e8e9f5;
+  --background: #f2f7fc;
+  --foreground: #0f1e33;
 }
 
 @theme inline {
@@ -22,16 +22,17 @@ body {
   font-family: var(--font-unbounded), var(--font-manrope), sans-serif;
 }
 
-/* ===== Стеклянные карточки ===== */
+/* ===== Стеклянные карточки (светлые) ===== */
 .glass {
   background: linear-gradient(
     160deg,
-    rgba(148, 163, 255, 0.08),
-    rgba(148, 163, 255, 0.02)
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.55)
   );
-  border: 1px solid rgba(148, 163, 255, 0.14);
+  border: 1px solid rgba(148, 184, 225, 0.45);
   backdrop-filter: blur(14px);
   border-radius: 1.25rem;
+  box-shadow: 0 10px 40px -18px rgba(37, 99, 235, 0.25);
 }
 
 .glass-hover {
@@ -40,22 +41,22 @@ body {
 
 .glass-hover:hover {
   transform: translateY(-3px);
-  border-color: rgba(52, 211, 153, 0.35);
-  box-shadow: 0 8px 40px -12px rgba(52, 211, 153, 0.25);
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 16px 50px -16px rgba(37, 99, 235, 0.4);
 }
 
 .glow-text {
-  text-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
+  text-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
 }
 
 /* ===== Анимации ===== */
 @keyframes float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-16px);
+    transform: translateY(-16px) rotate(3deg);
   }
 }
 
@@ -72,10 +73,10 @@ body {
   }
 }
 
-@keyframes twinkle {
+@keyframes shimmer {
   0%,
   100% {
-    opacity: 0.15;
+    opacity: 0.35;
   }
   50% {
     opacity: 0.9;
@@ -93,6 +94,24 @@ body {
   }
 }
 
+@keyframes draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 .animate-float {
   animation: float 9s ease-in-out infinite;
 }
@@ -101,35 +120,49 @@ body {
   animation: drift 22s ease-in-out infinite;
 }
 
-.animate-twinkle {
-  animation: twinkle 3.5s ease-in-out infinite;
+.animate-shimmer {
+  animation: shimmer 4s ease-in-out infinite;
 }
 
 .animate-rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* ===== Луна ===== */
-.moon {
-  background:
-    radial-gradient(circle at 32% 30%, #fdfbf3 0%, #f0ead2 45%, #cfc7a8 100%);
-  box-shadow:
-    0 0 60px 12px rgba(253, 251, 240, 0.35),
-    0 0 160px 40px rgba(52, 211, 153, 0.12),
-    inset -18px -14px 40px rgba(120, 110, 80, 0.35);
-  border-radius: 9999px;
+.animate-draw {
+  stroke-dasharray: 600;
+  animation: draw 2.2s ease-out 0.3s both;
 }
 
-.moon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.animate-grow-bar {
+  transform-origin: bottom;
+  animation: grow-bar 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ===== Монеты ===== */
+.coin {
   border-radius: 9999px;
   background:
-    radial-gradient(circle at 62% 38%, rgba(160, 150, 120, 0.4) 0 6%, transparent 7%),
-    radial-gradient(circle at 40% 62%, rgba(160, 150, 120, 0.35) 0 9%, transparent 10%),
-    radial-gradient(circle at 72% 68%, rgba(160, 150, 120, 0.3) 0 5%, transparent 6%),
-    radial-gradient(circle at 25% 40%, rgba(160, 150, 120, 0.25) 0 4%, transparent 5%);
+    radial-gradient(circle at 32% 28%, #ffffff 0%, #e8edf4 35%, #b8c4d6 75%, #93a3bb 100%);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 24px -6px rgba(51, 65, 85, 0.35),
+    inset 0 -4px 10px rgba(100, 116, 139, 0.35),
+    inset 0 3px 8px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.coin-gold {
+  background:
+    radial-gradient(circle at 32% 28%, #fff7db 0%, #ffe9a8 35%, #f0c455 75%, #d9a63a 100%);
+  color: #a16207;
+  box-shadow:
+    0 8px 24px -6px rgba(180, 130, 30, 0.4),
+    inset 0 -4px 10px rgba(180, 130, 30, 0.35),
+    inset 0 3px 8px rgba(255, 252, 240, 0.9);
 }
 
 /* ===== Скроллбар ===== */
@@ -138,14 +171,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a1e;
+  background: #e8eef6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b2b52;
+  background: #b9c8dd;
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d3d70;
+  background: #94a9c7;
 }

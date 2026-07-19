@@ -49,7 +49,7 @@ export default async function PremiumPage({
       <h1 className="text-2xl font-bold">Премиум</h1>
 
       {justActivated && (
-        <div className="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 rounded-2xl p-4">
+        <div className="bg-emerald-50 border border-emerald-300 text-emerald-700 rounded-2xl p-4">
           Оплата прошла успешно — премиум активирован! 🎉
         </div>
       )}
@@ -57,7 +57,7 @@ export default async function PremiumPage({
       {isPremium ? (
         <>
           <div className="glass p-6">
-            <p className="text-emerald-400 font-semibold mb-1">
+            <p className="text-emerald-600 font-semibold mb-1">
               ⭐ Премиум активен
             </p>
             <p className="text-sm text-slate-400">

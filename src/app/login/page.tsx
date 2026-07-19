@@ -53,18 +53,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen text-white flex items-center justify-center px-6 relative">
+    <main className="min-h-screen flex items-center justify-center px-6 relative">
       <SkyBackground />
 
       <div className="w-full max-w-md glass p-8 animate-rise">
-        <h1 className="font-display text-2xl font-bold text-center mb-2 glow-text text-emerald-300">
+        <h1 className="font-display text-2xl font-bold text-center mb-2 text-blue-700">
           FinBro PL
         </h1>
-        <p className="text-slate-400 text-center mb-6">
+        <p className="text-slate-500 text-center mb-6">
           {mode === "login" ? "Вход в личный кабинет" : "Создание аккаунта"}
         </p>
 
-        <div className="grid grid-cols-2 gap-2 mb-6 bg-white/5 rounded-xl p-1">
+        <div className="grid grid-cols-2 gap-2 mb-6 bg-slate-100 rounded-xl p-1">
           {(["login", "register"] as const).map((m) => (
             <button
               key={m}
@@ -74,8 +74,8 @@ export default function LoginPage() {
               }}
               className={`py-2 rounded-lg text-sm font-medium transition ${
                 mode === m
-                  ? "bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow"
+                  : "text-slate-500 hover:text-slate-800"
               }`}
             >
               {m === "login" ? "Вход" : "Регистрация"}
@@ -90,7 +90,7 @@ export default function LoginPage() {
             placeholder="Электронная почта"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-emerald-400/60 focus:bg-white/10 transition placeholder:text-slate-500"
+            className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-blue-400 focus:ring-2 ring-blue-100 transition placeholder:text-slate-400"
           />
           <input
             type="password"
@@ -99,12 +99,12 @@ export default function LoginPage() {
             placeholder="Пароль (минимум 6 символов)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-emerald-400/60 focus:bg-white/10 transition placeholder:text-slate-500"
+            className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-blue-400 focus:ring-2 ring-blue-100 transition placeholder:text-slate-400"
           />
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 disabled:opacity-50 text-slate-950 font-semibold py-3 rounded-xl transition shadow-[0_0_30px_-10px_rgba(52,211,153,0.7)]"
+            className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition shadow-[0_10px_30px_-10px_rgba(37,99,235,0.6)]"
           >
             {loading
               ? "Подождите..."
@@ -114,21 +114,21 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="flex items-center gap-3 my-5 text-slate-500 text-sm">
-          <div className="h-px bg-white/10 flex-1" />
+        <div className="flex items-center gap-3 my-5 text-slate-400 text-sm">
+          <div className="h-px bg-slate-200 flex-1" />
           или
-          <div className="h-px bg-white/10 flex-1" />
+          <div className="h-px bg-slate-200 flex-1" />
         </div>
 
         <button
           onClick={handleGoogle}
-          className="w-full border border-white/15 hover:bg-white/5 py-3 rounded-xl font-medium transition"
+          className="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 py-3 rounded-xl font-medium transition"
         >
           Войти через Google
         </button>
 
         {message && (
-          <p className="mt-4 text-sm text-center text-amber-300">{message}</p>
+          <p className="mt-4 text-sm text-center text-amber-600">{message}</p>
         )}
       </div>
     </main>

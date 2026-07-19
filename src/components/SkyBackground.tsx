@@ -1,60 +1,110 @@
-// Ночное небо: звёзды, полярное сияние и луна. Чистый CSS, без скриптов.
+// Светлый «финансовый рассвет»: мягкое небо, парящие монеты и растущий график.
+// Чистый CSS/SVG, без скриптов.
 
-const STARS: Array<[number, number, number, number]> = [
-  // [top %, left %, размер px, задержка мерцания s]
-  [4, 8, 2, 0], [7, 22, 1, 1.2], [3, 37, 2, 2.1], [9, 51, 1, 0.4],
-  [5, 64, 2, 1.8], [11, 78, 1, 2.6], [2, 91, 2, 0.9], [15, 5, 1, 1.5],
-  [18, 30, 2, 0.2], [14, 45, 1, 2.9], [21, 60, 2, 1.1], [17, 84, 1, 0.6],
-  [26, 12, 2, 2.4], [24, 40, 1, 0.8], [29, 70, 2, 1.9], [23, 95, 1, 3.1],
-  [34, 25, 1, 0.3], [31, 55, 2, 2.2], [38, 82, 1, 1.4], [36, 7, 2, 2.8],
-  [44, 18, 1, 0.7], [41, 48, 2, 1.6], [47, 66, 1, 2.5], [43, 88, 2, 0.1],
-  [53, 33, 1, 1.3], [56, 58, 2, 2.7], [51, 74, 1, 0.5], [59, 10, 2, 1.7],
-  [64, 42, 1, 2.3], [67, 27, 2, 0.9], [62, 80, 1, 3.0], [69, 93, 2, 1.0],
-  [74, 15, 1, 2.0], [77, 50, 2, 0.4], [72, 63, 1, 1.8], [79, 85, 2, 2.6],
-  [85, 8, 1, 1.1], [88, 36, 2, 0.6], [83, 57, 1, 2.4], [90, 76, 2, 1.5],
+const COINS: Array<{
+  top: string;
+  left?: string;
+  right?: string;
+  size: number;
+  gold?: boolean;
+  delay: number;
+}> = [
+  { top: "16%", right: "12%", size: 72, gold: true, delay: 0 },
+  { top: "34%", right: "22%", size: 44, delay: -3 },
+  { top: "10%", right: "30%", size: 32, delay: -6 },
+  { top: "58%", left: "6%", size: 52, delay: -2 },
+  { top: "74%", left: "16%", size: 34, gold: true, delay: -5 },
+  { top: "22%", left: "9%", size: 38, delay: -7 },
 ];
 
-export default function SkyBackground({ moon = true }: { moon?: boolean }) {
+export default function SkyBackground({ decor = true }: { decor?: boolean }) {
   return (
     <div
       className="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
       aria-hidden
     >
-      {/* Глубина неба */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#101034_0%,#060613_60%,#04040d_100%)]" />
+      {/* Небо */}
+      <div className="absolute inset-0 bg-[linear-gradient(170deg,#eaf3fc_0%,#f4f8fd_45%,#e7f0fa_100%)]" />
 
-      {/* Полярное сияние */}
-      <div className="absolute -top-32 -left-24 w-[45rem] h-[45rem] rounded-full bg-emerald-500/12 blur-[130px] animate-drift" />
+      {/* Мягкое сияние */}
+      <div className="absolute -top-40 right-[-10%] w-[42rem] h-[42rem] rounded-full bg-sky-300/30 blur-[120px] animate-drift" />
       <div
-        className="absolute top-1/3 -right-40 w-[40rem] h-[40rem] rounded-full bg-violet-600/14 blur-[130px] animate-drift"
+        className="absolute top-1/2 -left-48 w-[38rem] h-[38rem] rounded-full bg-blue-300/25 blur-[120px] animate-drift"
         style={{ animationDelay: "-8s" }}
       />
       <div
-        className="absolute -bottom-48 left-1/4 w-[38rem] h-[38rem] rounded-full bg-cyan-500/10 blur-[130px] animate-drift"
+        className="absolute -bottom-40 right-1/4 w-[36rem] h-[36rem] rounded-full bg-amber-200/30 blur-[120px] animate-drift"
         style={{ animationDelay: "-15s" }}
       />
 
-      {/* Звёзды */}
-      {STARS.map(([top, left, size, delay], i) => (
-        <span
-          key={i}
-          className="absolute rounded-full bg-white animate-twinkle"
-          style={{
-            top: `${top}%`,
-            left: `${left}%`,
-            width: size,
-            height: size,
-            animationDelay: `${delay}s`,
-          }}
-        />
-      ))}
+      {decor && (
+        <>
+          {/* Растущий график */}
+          <svg
+            className="absolute bottom-0 left-0 w-full h-[45%] opacity-70"
+            viewBox="0 0 1200 400"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="lineStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#93c5fd" />
+                <stop offset="100%" stopColor="#2563eb" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,360 L150,330 L300,345 L450,290 L600,305 L750,240 L900,255 L1050,170 L1200,120 L1200,400 L0,400 Z"
+              fill="url(#lineFill)"
+            />
+            <path
+              d="M0,360 L150,330 L300,345 L450,290 L600,305 L750,240 L900,255 L1050,170 L1200,120"
+              fill="none"
+              stroke="url(#lineStroke)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              className="animate-draw"
+            />
+          </svg>
 
-      {/* Луна */}
-      {moon && (
-        <div className="absolute top-[8%] right-[10%] animate-float">
-          <div className="moon relative w-28 h-28 sm:w-36 sm:h-36" />
-        </div>
+          {/* Полупрозрачные столбики роста */}
+          <div className="absolute bottom-0 right-[6%] flex items-end gap-3 h-[34%]">
+            {[38, 52, 47, 66, 60, 82, 100].map((h, i) => (
+              <div
+                key={i}
+                className="w-7 sm:w-9 rounded-t-lg bg-gradient-to-t from-sky-400/25 to-sky-300/50 animate-grow-bar"
+                style={{ height: `${h}%`, animationDelay: `${0.15 * i}s` }}
+              />
+            ))}
+          </div>
+
+          {/* Парящие монеты */}
+          {COINS.map((c, i) => (
+            <div
+              key={i}
+              className="absolute animate-float"
+              style={{
+                top: c.top,
+                left: c.left,
+                right: c.right,
+                animationDelay: `${c.delay}s`,
+              }}
+            >
+              <div
+                className={`coin ${c.gold ? "coin-gold" : ""}`}
+                style={{ width: c.size, height: c.size, fontSize: c.size * 0.42 }}
+              >
+                zł
+              </div>
+            </div>
+          ))}
+        </>
       )}
+
+      {/* Лёгкая дымка снизу */}
+      <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-white/70 to-transparent" />
     </div>
   );
 }
