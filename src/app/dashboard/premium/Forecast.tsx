@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -23,18 +23,18 @@ export default function Forecast() {
   }
 
   return (
-    <div className="bg-slate-900 rounded-2xl p-6 space-y-4">
+    <div className="glass p-6 space-y-4">
       <h2 className="font-semibold">🔮 AI-прогноз на следующий месяц</h2>
       <button
         onClick={handleForecast}
         disabled={busy}
-        className="bg-slate-700 hover:bg-slate-600 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
+        className="bg-white/10 hover:bg-white/15 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
       >
         {busy ? "Анализирую..." : "Построить прогноз"}
       </button>
       {error && <p className="text-sm text-rose-400">{error}</p>}
       {result && (
-        <div className="text-sm whitespace-pre-wrap bg-slate-800 rounded-xl p-4">
+        <div className="text-sm whitespace-pre-wrap bg-white/5 rounded-xl p-4">
           {result}
         </div>
       )}

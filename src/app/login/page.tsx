@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import SkyBackground from "@/components/SkyBackground";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -52,14 +53,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-6">
-      <div className="w-full max-w-md bg-slate-900 rounded-2xl p-8 shadow-xl">
-        <h1 className="text-2xl font-bold text-center mb-2">FinBro PL</h1>
+    <main className="min-h-screen text-white flex items-center justify-center px-6 relative">
+      <SkyBackground />
+
+      <div className="w-full max-w-md glass p-8 animate-rise">
+        <h1 className="font-display text-2xl font-bold text-center mb-2 glow-text text-emerald-300">
+          FinBro PL
+        </h1>
         <p className="text-slate-400 text-center mb-6">
           {mode === "login" ? "Вход в личный кабинет" : "Создание аккаунта"}
         </p>
 
-        <div className="grid grid-cols-2 gap-2 mb-6 bg-slate-800 rounded-xl p-1">
+        <div className="grid grid-cols-2 gap-2 mb-6 bg-white/5 rounded-xl p-1">
           {(["login", "register"] as const).map((m) => (
             <button
               key={m}
@@ -68,7 +73,9 @@ export default function LoginPage() {
                 setMessage(null);
               }}
               className={`py-2 rounded-lg text-sm font-medium transition ${
-                mode === m ? "bg-emerald-500 text-slate-950" : "text-slate-300"
+                mode === m
+                  ? "bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               {m === "login" ? "Вход" : "Регистрация"}
@@ -83,7 +90,7 @@ export default function LoginPage() {
             placeholder="Электронная почта"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-slate-800 rounded-xl px-4 py-3 outline-none focus:ring-2 ring-emerald-500"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-emerald-400/60 focus:bg-white/10 transition placeholder:text-slate-500"
           />
           <input
             type="password"
@@ -92,12 +99,12 @@ export default function LoginPage() {
             placeholder="Пароль (минимум 6 символов)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-slate-800 rounded-xl px-4 py-3 outline-none focus:ring-2 ring-emerald-500"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-emerald-400/60 focus:bg-white/10 transition placeholder:text-slate-500"
           />
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold py-3 rounded-xl transition"
+            className="w-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 disabled:opacity-50 text-slate-950 font-semibold py-3 rounded-xl transition shadow-[0_0_30px_-10px_rgba(52,211,153,0.7)]"
           >
             {loading
               ? "Подождите..."
@@ -108,14 +115,14 @@ export default function LoginPage() {
         </form>
 
         <div className="flex items-center gap-3 my-5 text-slate-500 text-sm">
-          <div className="h-px bg-slate-700 flex-1" />
+          <div className="h-px bg-white/10 flex-1" />
           или
-          <div className="h-px bg-slate-700 flex-1" />
+          <div className="h-px bg-white/10 flex-1" />
         </div>
 
         <button
           onClick={handleGoogle}
-          className="w-full border border-slate-700 hover:bg-slate-800 py-3 rounded-xl font-medium transition"
+          className="w-full border border-white/15 hover:bg-white/5 py-3 rounded-xl font-medium transition"
         >
           Войти через Google
         </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 
@@ -56,7 +56,7 @@ export default function ChatPage() {
         ваши транзакции.
       </p>
 
-      <div className="bg-slate-900 rounded-2xl p-4 min-h-[360px] space-y-3">
+      <div className="glass p-4 min-h-[360px] space-y-3">
         {messages.length === 0 && (
           <div className="space-y-2">
             <p className="text-slate-500 text-sm">Например:</p>
@@ -64,7 +64,7 @@ export default function ChatPage() {
               <button
                 key={s}
                 onClick={() => ask(s)}
-                className="block w-full text-left text-sm bg-slate-800 hover:bg-slate-700 rounded-xl px-4 py-2.5 transition"
+                className="block w-full text-left text-sm bg-white/5 hover:bg-white/10 rounded-xl px-4 py-2.5 transition"
               >
                 {s}
               </button>
@@ -76,15 +76,15 @@ export default function ChatPage() {
             key={i}
             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
               m.role === "user"
-                ? "ml-auto bg-emerald-500 text-slate-950"
-                : "bg-slate-800"
+                ? "ml-auto bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950"
+                : "bg-white/5 border border-white/10"
             }`}
           >
             {m.text}
           </div>
         ))}
         {busy && (
-          <div className="bg-slate-800 rounded-2xl px-4 py-2.5 text-sm w-fit text-slate-400">
+          <div className="bg-white/5 rounded-2xl px-4 py-2.5 text-sm w-fit text-slate-400">
             Думаю...
           </div>
         )}
@@ -102,7 +102,7 @@ export default function ChatPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ваш вопрос о расходах..."
-          className="flex-1 bg-slate-900 rounded-xl px-4 py-3 outline-none focus:ring-2 ring-emerald-500"
+          className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:ring-2 ring-emerald-500"
         />
         <button
           type="submit"

@@ -1,4 +1,4 @@
-import Stripe from "stripe";
+﻿import Stripe from "stripe";
 import { createClient } from "@/lib/supabase/server";
 import BuyButton from "./BuyButton";
 import Forecast from "./Forecast";
@@ -56,7 +56,7 @@ export default async function PremiumPage({
 
       {isPremium ? (
         <>
-          <div className="bg-slate-900 rounded-2xl p-6">
+          <div className="glass p-6">
             <p className="text-emerald-400 font-semibold mb-1">
               ⭐ Премиум активен
             </p>
@@ -67,7 +67,7 @@ export default async function PremiumPage({
           <Forecast />
         </>
       ) : (
-        <div className="bg-slate-900 rounded-2xl p-6 space-y-4">
+        <div className="glass p-6 space-y-4">
           <div>
             <p className="font-semibold text-lg mb-1">
               FinBro Premium — 19,99 zł

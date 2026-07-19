@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -159,7 +159,7 @@ export default function ImportPage() {
     <div className="max-w-2xl space-y-6">
       <h1 className="text-2xl font-bold">Импорт данных</h1>
 
-      <section className="bg-slate-900 rounded-2xl p-6 space-y-3">
+      <section className="glass p-6 space-y-3">
         <h2 className="font-semibold">Выписка из iPKO (PKO BP)</h2>
         <ol className="text-sm text-slate-400 list-decimal list-inside space-y-1">
           <li>Войдите в iPKO → Мои продукты → счёт → История операций</li>
@@ -182,7 +182,7 @@ export default function ImportPage() {
         </p>
       </section>
 
-      <section className="bg-slate-900 rounded-2xl p-6 space-y-3">
+      <section className="glass p-6 space-y-3">
         <h2 className="font-semibold">Нет выписки под рукой?</h2>
         <p className="text-sm text-slate-400">
           Создайте реалистичные демо-данные (около 130 операций за 4 месяца:
@@ -192,13 +192,13 @@ export default function ImportPage() {
         <button
           onClick={handleDemo}
           disabled={busy}
-          className="bg-slate-700 hover:bg-slate-600 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
+          className="bg-white/10 hover:bg-white/15 disabled:opacity-50 px-5 py-2.5 rounded-xl font-semibold transition"
         >
           Создать демо-данные
         </button>
       </section>
 
-      <section className="bg-slate-900 rounded-2xl p-6 space-y-3">
+      <section className="glass p-6 space-y-3">
         <h2 className="font-semibold">Очистка</h2>
         <button
           onClick={handleClear}

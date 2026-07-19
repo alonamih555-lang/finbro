@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import CountUp from "@/components/CountUp";
 import DashboardCharts from "./DashboardCharts";
 
 type Tx = {
@@ -29,15 +30,18 @@ export default async function DashboardPage() {
 
   if (transactions.length === 0) {
     return (
-      <div className="text-center py-24">
-        <h1 className="text-2xl font-bold mb-3">Данных пока нет</h1>
-        <p className="text-slate-400 mb-8">
-          Загрузите CSV-выписку из iPKO или создайте демо-данные — и здесь
-          появится аналитика ваших расходов.
+      <div className="text-center py-24 animate-rise">
+        <div className="text-5xl mb-6">🌘</div>
+        <h1 className="font-display text-2xl font-bold mb-3">
+          Здесь пока темно
+        </h1>
+        <p className="text-slate-400 mb-8 max-w-md mx-auto">
+          Загрузите CSV-выписку из iPKO или создайте демо-данные — и небо
+          вашего кошелька озарится графиками.
         </p>
         <Link
           href="/dashboard/import"
-          className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-6 py-3 rounded-xl transition"
+          className="inline-block bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-semibold px-8 py-3 rounded-xl transition shadow-[0_0_30px_-10px_rgba(52,211,153,0.7)]"
         >
           Перейти к импорту
         </Link>
@@ -48,9 +52,7 @@ export default async function DashboardPage() {
   const expenses = transactions.filter((t) => t.amount < 0);
 
   const now = new Date();
-  const monthKey = (d: Date) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-  const thisMonth = monthKey(now);
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
   const spentThisMonth = expenses
     .filter((t) => t.date.startsWith(thisMonth))
@@ -85,50 +87,79 @@ export default async function DashboardPage() {
     expenses[0] ?? transactions[0]
   );
 
-  const stats: Array<[string, string, string]> = [
-    ["Расходы в этом месяце", fmt(spentThisMonth), "💸"],
-    ["Всего операций", String(transactions.length), "🧾"],
-    [
-      "Топ-категория",
-      categories[0] ? `${categories[0].name} · ${fmt(categories[0].value)}` : "—",
-      "🏆",
-    ],
-    [
-      "Крупнейшая покупка",
-      biggest ? `${fmt(Math.abs(biggest.amount))}` : "—",
-      "🛒",
-    ],
-  ];
-
   return (
-    <div className="space-y-8">
-      <h1 className="text-2xl font-bold">Обзор финансов</h1>
+    <div className="space-y-6">
+      <h1 className="font-display text-2xl font-bold animate-rise">
+        Обзор финансов
+      </h1>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {stats.map(([title, value, icon]) => (
-          <div key={title} className="bg-slate-900 rounded-2xl p-5">
-            <div className="text-xl mb-2">{icon}</div>
+        {[
+          {
+            icon: "💸",
+            title: "Расходы в этом месяце",
+            node: <CountUp value={spentThisMonth} decimals={2} suffix=" zł" />,
+          },
+          {
+            icon: "🧾",
+            title: "Всего операций",
+            node: <CountUp value={transactions.length} />,
+          },
+          {
+            icon: "🏆",
+            title: "Топ-категория",
+            node: categories[0] ? (
+              <>
+                {categories[0].name} ·{" "}
+                <CountUp value={categories[0].value} suffix=" zł" />
+              </>
+            ) : (
+              "—"
+            ),
+          },
+          {
+            icon: "🛒",
+            title: "Крупнейшая покупка",
+            node: biggest ? (
+              <CountUp
+                value={Math.abs(biggest.amount)}
+                decimals={2}
+                suffix=" zł"
+              />
+            ) : (
+              "—"
+            ),
+          },
+        ].map(({ icon, title, node }, i) => (
+          <div
+            key={title}
+            className="glass glass-hover p-5 animate-rise"
+            style={{ animationDelay: `${0.08 * i}s` }}
+          >
+            <div className="text-2xl mb-2">{icon}</div>
             <div className="text-sm text-slate-400">{title}</div>
-            <div className="text-lg font-bold mt-1">{value}</div>
+            <div className="font-display text-lg font-semibold mt-1 text-emerald-200">
+              {node}
+            </div>
           </div>
         ))}
       </div>
 
       <DashboardCharts months={months} categories={categories.slice(0, 8)} />
 
-      <section className="bg-slate-900 rounded-2xl p-5">
-        <h2 className="font-semibold mb-4">Последние операции</h2>
-        <div className="divide-y divide-slate-800">
+      <section className="glass p-5 animate-rise" style={{ animationDelay: "0.3s" }}>
+        <h2 className="font-display font-semibold mb-4">Последние операции</h2>
+        <div className="divide-y divide-white/5">
           {transactions.slice(0, 10).map((t) => (
             <div key={t.id} className="flex items-center gap-4 py-3 text-sm">
               <span className="text-slate-500 w-24 shrink-0">{t.date}</span>
               <span className="flex-1 truncate">{t.description}</span>
-              <span className="text-slate-400 hidden sm:inline">
+              <span className="text-slate-500 hidden sm:inline text-xs px-2 py-1 rounded-full bg-white/5">
                 {t.category}
               </span>
               <span
                 className={`font-semibold ${
-                  t.amount < 0 ? "text-rose-400" : "text-emerald-400"
+                  t.amount < 0 ? "text-rose-300" : "text-emerald-300"
                 }`}
               >
                 {fmt(t.amount)}
