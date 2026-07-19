@@ -138,6 +138,50 @@ body {
   animation: grow-bar 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Блик, пробегающий по стопкам монет */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-160%) rotate(18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) rotate(18deg);
+  }
+}
+
+.animate-shine {
+  animation: shine-sweep 4.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-bob {
+  animation: bob 6s ease-in-out infinite;
+}
+
+/* Пульсация свечения бегущего огонька */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.2s ease-in-out infinite;
+}
+
 /* ===== Монеты ===== */
 .coin {
   border-radius: 9999px;
