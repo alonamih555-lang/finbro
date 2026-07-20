@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createClient } from "@/lib/supabase/server";
 
-export async function POST() {
+export async function POST(request: Request) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -11,7 +11,8 @@ export async function POST() {
     return NextResponse.json({ error: "Не авторизован" }, { status: 401 });
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  // Адрес сайта берём из самого запроса — работает и локально, и на Vercel
+  const siteUrl = new URL(request.url).origin;
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
   try {
