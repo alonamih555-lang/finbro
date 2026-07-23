@@ -44,14 +44,6 @@ export default function LoginPage() {
     setLoading(false);
   }
 
-  async function handleGoogle() {
-    const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${location.origin}/auth/callback` },
-    });
-  }
-
   return (
     <main className="min-h-screen flex items-center justify-center px-6 relative">
       <SkyBackground />
@@ -113,19 +105,6 @@ export default function LoginPage() {
                 : "Зарегистрироваться"}
           </button>
         </form>
-
-        <div className="flex items-center gap-3 my-5 text-slate-400 text-sm">
-          <div className="h-px bg-slate-200 flex-1" />
-          или
-          <div className="h-px bg-slate-200 flex-1" />
-        </div>
-
-        <button
-          onClick={handleGoogle}
-          className="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 py-3 rounded-xl font-medium transition"
-        >
-          Войти через Google
-        </button>
 
         {message && (
           <p className="mt-4 text-sm text-center text-amber-600">{message}</p>
